@@ -47,19 +47,19 @@ Trivy is not included in this builder image and must be installed or run separat
 ## Sample Bitbucket pipeline
 
 ````yaml
-image: lapierre/golang-docker-builder:1.24.3-alpine3.21
+image: lapierre/golang-docker-builder:1.27.5
 
 definitions:
   steps:
     build-test: &build-test
       name: Test and Build
       script:
-        - mkdir -p test-reports
+        - mkdir -p test-results
         - gotestsum --format pkgname --junitfile test-results/unit-tests.xml -- -race -coverprofile=coverage.out ./...
         - (cd cmd/my-app/ && golangci-lint run -v)
         - go build -o my-app ./cmd/my-app/
       artifacts:
-        - test-reports/**
+        - test-results/**
         - coverage.out
 
     release: &release

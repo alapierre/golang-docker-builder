@@ -1,4 +1,4 @@
-IMAGE_VERSION=1.27.2-alpine3
+IMAGE_VERSION=1.27.5-alpine3
 IMAGE_NAME=lapierre/golang-docker-builder
 
 docker:
@@ -10,14 +10,12 @@ push:
 	docker push $(IMAGE_NAME):latest
 
 multiarch:
-	docker buildx build --push --pull --platform=linux/arm64/v8,linux/amd64 -t $(IMAGE_NAME):latest .
-	docker pull $(IMAGE_NAME):latest
-	docker tag $(IMAGE_NAME):latest $(IMAGE_NAME):$(IMAGE_VERSION)
-	docker push $(IMAGE_NAME):$(IMAGE_VERSION)
+	docker buildx build --push --pull --platform linux/arm64/v8,linux/amd64 \
+		--tag "$(IMAGE_NAME):latest" --tag "$(IMAGE_NAME):$(IMAGE_VERSION)" .
 
 github:
 	docker buildx build --platform linux/arm64/v8,linux/amd64 \
 		--tag "$(IMAGE_NAME):latest" --tag "$(IMAGE_NAME):$(IMAGE_VERSION)" \
  		--output "type=image,push=true" .
 
-.PHONY: docker push
+.PHONY: docker push multiarch github

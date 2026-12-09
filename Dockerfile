@@ -1,18 +1,18 @@
-FROM golang:1.27.4-alpine
+FROM golang:1.27.5-alpine
 
 LABEL maintainer="Adrian Lapierre <al@alapierre.io>"
 ARG TARGETARCH
 ARG GOLANGCI_LINT_VERSION=v2.15.0
 ARG CYCLONEDX_GOMOD_VERSION=v1.12.0
-ARG NFPM_VERSION=v2.48.0
-ARG GORELEASER_VERSION=2.20.1
+ARG NFPM_VERSION=v2.49.0
+ARG GORELEASER_VERSION=2.20.5
 ARG GO_JUNIT_REPORT_VERSION=v2.1.0
-ARG GOVULNCHECK_VERSION=v1.9.0
+ARG GOVULNCHECK_VERSION=v1.10.0
 ARG GOTESTSUM_VERSION=v1.13.0
 ARG BB_INSIGHTS_VERSION=v0.0.6
 ARG SEMVER_VERSION=3.4.0
 
-RUN apk add --no-cache git jq curl bash make openssh-client docker-cli docker-cli-buildx
+RUN apk add --no-cache git jq curl bash make gcc musl-dev openssh-client docker-cli docker-cli-buildx
 
 COPY ci /ci
 
